@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>Usend</RootNamespace>
+    <AssemblyName>Usend</AssemblyName>
+
+    <PackageId>Usend</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>usend</Authors>
+    <Description>The official .NET SDK for usend, the email API for developers. No dependencies beyond the .NET base class library.</Description>
+    <PackageProjectUrl>https://usend.et/docs</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/usend/usend-dotnet</RepositoryUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>usend;email;transactional-email;email-api;webhooks;smtp</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>
