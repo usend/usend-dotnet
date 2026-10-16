@@ -28,7 +28,7 @@ public sealed class UsendClientOptions
 /// </summary>
 public sealed class UsendClient : IDisposable
 {
-    public const string Version = "1.0.0";
+    public const string Version = "1.3.0";
     public const string DefaultBaseUrl = "https://api.usend.et";
 
     private readonly string _apiKey;
@@ -46,6 +46,7 @@ public sealed class UsendClient : IDisposable
     public SegmentsResource Segments { get; }
     public ContactsResource Contacts { get; }
     public TopicsResource Topics { get; }
+    public ShortLinksResource ShortLinks { get; }
     public BroadcastsResource Broadcasts { get; }
     public WebhooksResource Webhooks { get; }
     public SuppressionsResource Suppressions { get; }
@@ -90,6 +91,7 @@ public sealed class UsendClient : IDisposable
         Segments = new SegmentsResource(this);
         Contacts = new ContactsResource(this);
         Topics = new TopicsResource(this);
+        ShortLinks = new ShortLinksResource(this);
         Broadcasts = new BroadcastsResource(this);
         Webhooks = new WebhooksResource(this);
         Suppressions = new SuppressionsResource(this);
@@ -514,6 +516,20 @@ public sealed class UsendClient : IDisposable
     public sealed class TopicsResource : CrudResource
     {
         internal TopicsResource(UsendClient c) : base(c, "/topics") { }
+    }
+
+    /// <summary>
+    /// Short links on the shared tracking host that redirect to a target URL and count clicks. Create with
+    /// <c>new { target_url = "https://acme.com/sale", code = "sale" }</c>; update takes <c>target_url</c>, <c>title</c>,
+    /// <c>disabled</c> and <c>expires_at</c> (null clears the expiry).
+    /// </summary>
+    public sealed class ShortLinksResource : CrudResource
+    {
+        internal ShortLinksResource(UsendClient c) : base(c, "/short-links") { }
+
+        /// <summary>Click statistics for the last <paramref name="days"/> days (1 to 365; null = 30).</summary>
+        public Task<JsonElement> StatsAsync(string id, int? days = null, CancellationToken ct = default) =>
+            C.RequestAsync(HttpMethod.Get, $"/short-links/{Enc(id)}/stats" + Qs(new Dictionary<string, object?> { ["days"] = days }), null, null, ct);
     }
 
     public sealed class BroadcastsResource : CrudResource

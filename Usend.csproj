@@ -9,7 +9,7 @@
     <AssemblyName>Usend</AssemblyName>
 
     <PackageId>Usend</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.3.0</Version>
     <Authors>usend</Authors>
     <Description>The official .NET SDK for usend, the email API for developers. No dependencies beyond the .NET base class library.</Description>
     <PackageProjectUrl>https://usend.et/docs</PackageProjectUrl>
@@ -20,6 +20,11 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Include="LICENSE" Pack="true" PackagePath="" />
