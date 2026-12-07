@@ -36,8 +36,8 @@ Request bodies are anonymous objects or dictionaries; property names are sent as
 - The key defaults to `USEND_API_KEY`; the base URL to `USEND_BASE_URL` or `https://api.usend.et`
   (`new UsendClient(key, new UsendClientOptions { BaseUrl = "https://api.example.com" })`). Pass
   `UsendClientOptions.HttpClient` to use an `IHttpClientFactory` client.
-- Resources: `Emails`, `Batch`, `Received`, `Templates`, `Domains`, `ApiKeys`, `Segments`, `Contacts`, `Topics`,
-  `Broadcasts`, `Webhooks`, `Suppressions`. List calls take an optional query dictionary
+- Resources: `Emails`, `Batch`, `Received`, `Templates`, `Domains`, `ApiKeys`,
+  `Webhooks`, `Suppressions`. List calls take an optional query dictionary
   (`usend.Emails.ListAsync(new Dictionary<string, object?> { ["limit"] = 20 })`). Email events: `Emails.EventsAsync(id)`.
 - Idempotency: `usend.Emails.SendAsync(email, UsendClient.NewIdempotencyKey())`.
 - Retries (`MaxRetries`, default 2): `429 rate_limit_exceeded` honours `retry-after`; idempotent requests (GET, DELETE,
@@ -99,19 +99,14 @@ catch (UsendException e) when (e.StatusCode == 404) { /* ... */ }
 
 ## More resources
 
-`Events` (custom events, `SendAsync` returns 202), `Automations` (`DuplicateAsync`, `StopAsync`, `RunsAsync`,
-`RunAsync`), `Inboxes` (labels, threads, drafts, `ReplyAsync`, `ForwardAsync`), `ContactProperties`, `Logs`,
+`Inboxes` (labels, threads, drafts, `ReplyAsync`, `ForwardAsync`), `Logs`,
 `Tools.DmarcCheckAsync`, `OAuth` (metadata, register, token, revoke; an OAuth access token `usa_...` can be passed as the
 key), plus extras on the resources above: email `MetricsAsync`/`ShareAsync`/`TestAsync`/`InsightsAsync`, domain
-`CreateClaimAsync`/`VerifyClaimAsync`/`InsightsAsync`, template `VersionsAsync`/`RestoreVersionAsync`, segment
-`UpdateAsync`/`ContactsAsync`/`MetricsAsync`, contact `StatsAsync`/`ImportContactsAsync`/`CreateImportAsync`/
-`ListImportsAsync`, broadcast `CancelAsync`/`DuplicateAsync`/`PerformanceAsync`/`ClickedLinksAsync`, webhook
+`CreateClaimAsync`/`VerifyClaimAsync`/`InsightsAsync`, template `VersionsAsync`/`RestoreVersionAsync`, webhook
 `ListEventsAsync`/`ReplayEventAsync`/`RotateSecretAsync`, suppression `BatchCreateAsync`/`BatchRemoveAsync`, and
 `usend.StatsAsync()`.
 
-`usend.Broadcasts.RecipientsAsync(id, type)` requires a `type` (sent, delivered, opened, clicked, bounced, complained,
-unsubscribed, suppressed) and returns rows `{ id, contact_id, email, count?, bounce_type?, clicked_links? }`.
 `usend.Received.RawAsync(id)` and `AttachmentAsync(id, attachmentId)` return `byte[]`. Downloads are not retried.
 
-Not covered: session-only endpoints (organization, billing, members), the `/audiences` routes and `/emails/receiving`
+Not covered: session-only endpoints (organization, billing, members) and the `/emails/receiving`
 aliases. Docs: https://usend.et/docs
